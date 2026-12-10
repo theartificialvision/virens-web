@@ -269,3 +269,5 @@ buscar ahí solo si hace falta saber el porqué de una decisión antigua.
   Se oculta solo tras el 4/1/2027 (vacaciones del 24 al 4). `?popup` lo fuerza para revisarlo.
 - Para quitarlo antes: borrar `<NavidadPopup>` de `src/views/RootShell.tsx`.
 - Código: `src/components/navidad/`, `src/content/navidad.ts`, estilos `.xmas__*`.
+- 10/12 (cliente): nueva imagen de móvil (`navidad-2026-movil.webp`, 1524×2000, sin recomprimir);
+  nombre nuevo para que los móviles no sigan mostrando la anterior desde caché.

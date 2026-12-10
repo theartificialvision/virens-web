@@ -20,7 +20,7 @@ export const navidadPopup = {
     alt: 'Virens Labs. Experts in food supplements. Nuestros mejores deseos de felicidad, bienestar y prosperidad. Feliz Navidad. Our warmest wishes for happiness, well-being and prosperity. Merry Christmas. Cerrado por vacaciones de Navidad del 24 al 4. Closed for the Christmas holidays from the 24th to the 4th.',
   },
   portrait: {
-    src: '/img/navidad/navidad-2026-vertical.webp',
+    src: '/img/navidad/navidad-2026-movil.webp',
     width: 1524,
     height: 2000,
     alt: 'Virens Labs. Experts in food supplements. Nuestros mejores deseos de felicidad, bienestar y prosperidad. Feliz Navidad. Our warmest wishes for happiness, well-being and prosperity. Merry Christmas. Cerrado por vacaciones de Navidad del 24 al 4. Closed for the Christmas holidays from the 24th to the 4th.',
