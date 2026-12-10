@@ -272,3 +272,4 @@ buscar ahí solo si hace falta saber el porqué de una decisión antigua.
 - 10/12 (cliente): nueva imagen de móvil (`navidad-2026-movil.webp`, 1524×2000, sin recomprimir);
   nombre nuevo para que los móviles no sigan mostrando la anterior desde caché.
 - 10/12 (cliente): sale **cada vez que se abre o recarga la web**, no una vez por visita.
+- 10/12 (cliente): se retira el **3/1/2027 a las 23:59** (hora de España).

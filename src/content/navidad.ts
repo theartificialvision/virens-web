@@ -6,12 +6,12 @@ import type { Locale } from '@/lib/i18n';
  * `alt`: transcripción literal de cada imagen (no reformular).
  * Deja de montarse a partir de `end`.
  *
- * Vacaciones del 24/12/2026 al 4/1/2027 (cliente, 10/12/2026): se oculta
- * al terminar el día 4.
+ * Vacaciones del 24/12/2026 al 4/1/2027. Se deja de mostrar el 3/1/2027 a
+ * las 23:59, hora de España (cliente, 10/12/2026).
  */
 export const navidadPopup = {
   source: 'literal',
-  end: '2027-01-05T00:00:00+01:00',
+  end: '2027-01-03T23:59:00+01:00',
   /** Horizontal en pantallas apaisadas; vertical en móvil y tableta en vertical. */
   landscape: {
     src: '/img/navidad/navidad-2026-horizontal.webp',
