@@ -2096,3 +2096,67 @@ textarea.contact-field { min-height: 9.5rem; resize: vertical; }
   }
 }
 
+
+/* ============================================================
+   Pop-up de Navidad (10/12/2026). La creatividad del cliente es
+   toda la pieza: la imagen ya trae sus esquinas redondeadas
+   (transparentes), por eso la sombra es drop-shadow y sigue el
+   contorno. Elemento flotante puntual (regla 4). Reutiliza el
+   velo y las curvas del pop-up de CPHI.
+   ============================================================ */
+@theme {
+  --xmas-elevate: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55));
+  --xmas-close-bg: rgba(6, 30, 40, 0.45);
+  --xmas-close-bg-hover: rgba(6, 30, 40, 0.7);
+  --xmas-gutter: 16px;
+}
+.xmas {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--xmas-gutter);
+}
+.xmas__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--cphi-scrim);
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
+  animation: cphi-fade 0.5s ease both;
+}
+.xmas__card {
+  position: relative;
+  container-type: inline-size;
+  filter: var(--xmas-elevate);
+  animation: cphi-card 0.8s var(--cphi-ease) 0.1s both;
+}
+/* Cabe siempre entera: el ancho lo limita también el alto de la pantalla. */
+.xmas__card[data-shape='wide'] { width: min(1100px, 100vw - 2 * var(--xmas-gutter), (100svh - 2 * var(--xmas-gutter)) * 2000 / 1167); }
+.xmas__card[data-shape='tall'] { width: min(560px, 100vw - 2 * var(--xmas-gutter), (100svh - 2 * var(--xmas-gutter)) * 1524 / 2000); }
+.xmas__img { display: block; width: 100%; height: auto; }
+.xmas__close {
+  position: absolute;
+  top: max(2.4cqw, 12px);
+  right: max(2.4cqw, 12px);
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--cphi-close-line);
+  background: var(--xmas-close-bg);
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+  animation: cphi-fade 0.4s ease 0.9s both;
+}
+.xmas__close:hover { background: var(--xmas-close-bg-hover); transform: rotate(90deg); }
+.xmas__close:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.xmas__close::before,
+.xmas__close::after { content: ''; position: absolute; left: 50%; top: 50%; width: 16px; height: 2px; margin: -1px 0 0 -8px; background: white; border-radius: 2px; transform: rotate(45deg); }
+.xmas__close::after { transform: rotate(-45deg); }
+.xmas[data-closing] { pointer-events: none; }
+.xmas[data-closing] .xmas__backdrop,
+.xmas[data-closing] .xmas__card { opacity: 0; transform: scale(0.97); transition: opacity 0.3s ease, transform 0.3s ease; animation: none; }

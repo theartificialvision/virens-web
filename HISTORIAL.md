@@ -261,3 +261,11 @@ buscar ahí solo si hace falta saber el porqué de una decisión antigua.
 - 11/11 (cliente): la autoría se oculta del pie «de momento» y queda solo en los
   metadatos (`authors` en `rootMetadata` → `<meta name="author">` y `<link rel="author">`).
   No se usa texto oculto: Google lo trata como spam. El copyright sigue visible.
+
+## 2026-12-10 · Pop-up de Navidad
+- Creatividades del cliente: horizontal en pantallas apaisadas, vertical en móvil
+  (`public/img/navidad/`). Solo la imagen; `alt` con su texto literal.
+- Sale a los 3 s, una vez por visita; cierra con la X (también fondo y Esc).
+  Se oculta solo tras el 4/1/2027 (vacaciones del 24 al 4). `?popup` lo fuerza para revisarlo.
+- Para quitarlo antes: borrar `<NavidadPopup>` de `src/views/RootShell.tsx`.
+- Código: `src/components/navidad/`, `src/content/navidad.ts`, estilos `.xmas__*`.

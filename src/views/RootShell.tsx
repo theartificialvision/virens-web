@@ -4,6 +4,7 @@ import { V2Footer } from '@/components/v2/V2Footer';
 import { Grain } from '@/components/ui/Grain';
 import { PageChrome } from '@/components/nav/PageChrome';
 import { CphiPopup } from '@/components/cphi/CphiPopup';
+import { NavidadPopup } from '@/components/navidad/NavidadPopup';
 import { site } from '@/config/site';
 import { ui } from '@/content';
 import type { Locale } from '@/lib/i18n';
@@ -42,6 +43,8 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
         <PageChrome locale={locale} />
         {/* 29/09/2026: pop-up de CPHI Milán; se desmonta solo tras la feria. */}
         <CphiPopup locale={locale} />
+        {/* 10/12/2026: pop-up de Navidad; se desmonta solo tras las vacaciones. */}
+        <NavidadPopup locale={locale} />
         <OrganizationSchema />
       </body>
     </html>
