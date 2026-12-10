@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { navidadPopup as c } from '@/content/navidad';
 import type { Locale } from '@/lib/i18n';
 
-const SEEN_KEY = 'virens-navidad-2026';
 const OPEN_DELAY = 3000; // 3 s tras cargar (cliente, 10/12/2026)
 const CLOSE_MS = 320;
 const END = Date.parse(c.end);
@@ -12,12 +11,12 @@ const END = Date.parse(c.end);
 const LANDSCAPE = '(orientation: landscape)';
 
 /**
- * Pop-up de Navidad (10/12/2026, creatividades del cliente). Una vez por
- * visita (sessionStorage), a los 3 s de cargar.
+ * Pop-up de Navidad (10/12/2026, creatividades del cliente). Sale a los 3 s
+ * cada vez que se abre o recarga la web (cliente, 10/12/2026); al moverse entre
+ * páginas no vuelve a salir, porque el layout no se vuelve a montar.
  * Cierra con la X, el fondo o Esc, y el foco vuelve a donde estaba.
  * La imagen se elige al abrir (no hay que descargar las dos): así el pop-up
  * no pesa nada en la carga de la página.
- * `?popup` en la URL lo fuerza siempre, para revisarlo.
  */
 export function NavidadPopup({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
@@ -29,10 +28,6 @@ export function NavidadPopup({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     if (Date.now() > END) return;
-    const forced = new URLSearchParams(window.location.search).has('popup');
-    try {
-      if (!forced && sessionStorage.getItem(SEEN_KEY)) return;
-    } catch { /* sin almacenamiento: se muestra igual */ }
     const media = window.matchMedia(LANDSCAPE);
     const update = () => setWide(media.matches);
     update();
@@ -40,7 +35,6 @@ export function NavidadPopup({ locale }: { locale: Locale }) {
     const timer = window.setTimeout(() => {
       returnTo.current = document.activeElement;
       setOpen(true);
-      try { sessionStorage.setItem(SEEN_KEY, '1'); } catch { /* nada */ }
     }, OPEN_DELAY);
     return () => {
       window.clearTimeout(timer);

@@ -271,3 +271,4 @@ buscar ahí solo si hace falta saber el porqué de una decisión antigua.
 - Código: `src/components/navidad/`, `src/content/navidad.ts`, estilos `.xmas__*`.
 - 10/12 (cliente): nueva imagen de móvil (`navidad-2026-movil.webp`, 1524×2000, sin recomprimir);
   nombre nuevo para que los móviles no sigan mostrando la anterior desde caché.
+- 10/12 (cliente): sale **cada vez que se abre o recarga la web**, no una vez por visita.
